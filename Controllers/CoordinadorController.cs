@@ -75,6 +75,7 @@ namespace PortalAcademico.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleEstado(int id)
         {
             var curso = await _context.Cursos.FindAsync(id);
@@ -104,6 +105,7 @@ namespace PortalAcademico.Controllers
 
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CambiarEstadoMatricula(int matriculaId, EstadoMatricula nuevoEstado, int cursoId)
         {
             var matricula = await _context.Matriculas.FindAsync(matriculaId);

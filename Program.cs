@@ -69,8 +69,11 @@ using (var scope = app.Services.CreateScope())
     }
 
 
+    // La contraseña del usuario de demo se lee de la configuración (user-secrets o variable de entorno Seed__Password).
+    // Si no está definida, no se crea el usuario de demo.
+    var seedPassword = app.Configuration["Seed:Password"];
     string email = "coordinador@universidad.edu";
-    if (await userManager.FindByEmailAsync(email) == null)
+    if (!string.IsNullOrWhiteSpace(seedPassword) && await userManager.FindByEmailAsync(email) == null)
     {
         var user = new Microsoft.AspNetCore.Identity.IdentityUser
         {
@@ -78,7 +81,7 @@ using (var scope = app.Services.CreateScope())
             Email = email,
             EmailConfirmed = true
         };
-        var result = await userManager.CreateAsync(user, "Password123!"); 
+        var result = await userManager.CreateAsync(user, seedPassword!); 
         if (result.Succeeded)
         {
             await userManager.AddToRoleAsync(user, "Coordinador");
