@@ -1,4 +1,4 @@
-# Portal Académico - Examen Parcial
+# Portal Académico
 
 **URLs del Proyecto:**
 * **GitHub:** https://github.com/Joseph-21-P/PC2-PORTALACADEMICO
